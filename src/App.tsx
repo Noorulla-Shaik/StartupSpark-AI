@@ -292,27 +292,7 @@ function App() {
             </p>
 
             <form onSubmit={handleApiKeySave} className="space-y-6">
-              <div className="space-y-2 relative">
-                <label className="block text-[10px] font-bold uppercase tracking-wider text-gray-400">
-                  Gemini API Key
-                </label>
-                <div className="relative">
-                  <input
-                    type={showKeyText ? "text" : "password"}
-                    placeholder="AIzaSy..."
-                    value={tempKey}
-                    onChange={(e) => setTempKey(e.target.value)}
-                    className="w-full bg-brand-dark border border-brand-border rounded-xl pl-4 pr-10 py-3 text-sm text-white focus:outline-none focus:border-brand-purple transition-all font-mono"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowKeyText(!showKeyText)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-white cursor-pointer"
-                  >
-                    {showKeyText ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                  </button>
-                </div>
-              </div>
+              
 
               <div className="bg-brand-dark/50 p-4 border border-brand-border rounded-xl space-y-2">
                 <h4 className="text-xs font-bold text-brand-cyan uppercase font-display flex items-center gap-1">
