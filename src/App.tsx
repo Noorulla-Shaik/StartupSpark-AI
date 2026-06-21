@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { 
   Settings, History, Sparkles, AlertCircle, 
-  HelpCircle, Eye, EyeOff, LayoutDashboard, MessageSquare 
+  HelpCircle, LayoutDashboard, MessageSquare 
 } from 'lucide-react';
 import { LandingPage } from './components/LandingPage';
 import { IdeaForm } from './components/IdeaForm';
@@ -25,7 +25,6 @@ function App() {
   // API Key management
   const [showSettings, setShowSettings] = useState(false);
   const [apiKey, setApiKeyState] = useState(getApiKey());
-  const [showKeyText, setShowKeyText] = useState(false);
   const [tempKey, setTempKey] = useState('');
 
   // Load history on mount
