@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { 
-  ShieldCheck, AlertOctagon, TrendingUp, HelpCircle, 
-  ArrowRight, DollarSign, Target, 
+import {
+  ShieldCheck, AlertOctagon, TrendingUp, HelpCircle,
+  DollarSign, Target,
   Zap, Award, ListChecks, PlusCircle,
   Flame, Download, ChevronLeft, ChevronRight, Presentation,
   CalendarDays, CheckSquare, XCircle
@@ -23,11 +23,11 @@ export const ValidationDashboard: React.FC<ValidationDashboardProps> = ({ report
   // Safe fallbacks for Phase 2 optional fields (maintains backward compatibility with localStorage)
   const investorAnalysis = report.investorAnalysis || {
     decision: overallScore >= 80 ? 'Invest' as const : overallScore >= 60 ? 'Maybe' as const : 'Reject' as const,
-    reasoning: overallScore >= 80 
-      ? `The startup displays a strong core problem definition and a clear differentiated value proposition. The market scalability indicators are high. Strong candidate for early seed funding.` 
-      : overallScore >= 60 
-      ? `Viable concept but needs additional customer validation and clearer product-market alignment before proceeding to investment.`
-      : `The team needs to re-evaluate the primary customer pain point. The existing solution faces high competitive barriers and low scalability potential.`
+    reasoning: overallScore >= 80
+      ? `The startup displays a strong core problem definition and a clear differentiated value proposition. The market scalability indicators are high. Strong candidate for early seed funding.`
+      : overallScore >= 60
+        ? `Viable concept but needs additional customer validation and clearer product-market alignment before proceeding to investment.`
+        : `The team needs to re-evaluate the primary customer pain point. The existing solution faces high competitive barriers and low scalability potential.`
   };
 
   const pitchDeck: PitchDeckSlide[] = report.pitchDeck || [
@@ -56,7 +56,7 @@ export const ValidationDashboard: React.FC<ValidationDashboardProps> = ({ report
   const radius = 45;
   const strokeWidth = 8;
   const circumference = 2 * Math.PI * radius;
-  
+
   const scoreOffset = circumference - (overallScore / 100) * circumference;
   const probOffset = circumference - (successProbability / 100) * circumference;
 
@@ -73,7 +73,7 @@ export const ValidationDashboard: React.FC<ValidationDashboardProps> = ({ report
   return (
     <div className={`transition-all duration-500 ${isRoastMode ? 'bg-[#150a0a]' : 'bg-[#0B0F19]'}`}>
       <div className="max-w-6xl mx-auto px-4 py-8 space-y-8 print:p-0 print:m-0 print:max-w-full">
-        
+
         {/* Top Banner / Breadcrumb */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 glass-panel p-6 rounded-3xl border border-white/5 print:border-none print:bg-white print:text-black">
           <div>
@@ -83,20 +83,19 @@ export const ValidationDashboard: React.FC<ValidationDashboardProps> = ({ report
             <h2 className="font-display font-black text-3xl text-white mt-2 print:text-black">{idea.name}</h2>
             <p className="text-gray-400 text-sm font-sans mt-1 print:text-gray-700">Scale Target: {idea.budget}</p>
           </div>
-          
+
           <div className="flex flex-wrap gap-2 print:hidden">
             <button
               onClick={() => setIsRoastMode(!isRoastMode)}
-              className={`px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 cursor-pointer transition-all ${
-                isRoastMode 
-                  ? 'bg-rose-600/20 text-rose-500 border border-rose-500/40 shadow-lg shadow-rose-900/30' 
+              className={`px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 cursor-pointer transition-all ${isRoastMode
+                  ? 'bg-rose-600/20 text-rose-500 border border-rose-500/40 shadow-lg shadow-rose-900/30'
                   : 'bg-orange-500/10 hover:bg-orange-500/20 border border-orange-500/20 text-orange-400'
-              }`}
+                }`}
             >
               <Flame className={`w-4 h-4 ${isRoastMode ? 'animate-bounce' : ''}`} />
               {isRoastMode ? "Exit Roast Mode" : "Roast Startup!"}
             </button>
-            
+
             <button
               onClick={handlePrint}
               className="px-4 py-2.5 bg-brand-dark hover:bg-brand-card border border-brand-border text-white text-sm font-medium rounded-xl transition-all flex items-center gap-2 cursor-pointer"
@@ -238,11 +237,10 @@ export const ValidationDashboard: React.FC<ValidationDashboardProps> = ({ report
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`px-6 py-3 font-display font-bold text-sm border-b-2 transition-all whitespace-nowrap cursor-pointer ${
-                activeTab === tab.id 
+              className={`px-6 py-3 font-display font-bold text-sm border-b-2 transition-all whitespace-nowrap cursor-pointer ${activeTab === tab.id
                   ? 'border-brand-purple text-brand-purple bg-brand-purple/5'
                   : 'border-transparent text-gray-400 hover:text-white hover:border-brand-border'
-              }`}
+                }`}
             >
               {tab.label}
             </button>
@@ -251,7 +249,7 @@ export const ValidationDashboard: React.FC<ValidationDashboardProps> = ({ report
 
         {/* Tab Contents */}
         <div className="print:block">
-          
+
           {/* OVERVIEW TAB */}
           {(activeTab === 'overview' || window.matchMedia('print').matches) && (
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 print:grid-cols-1 print:gap-4 print:page-break-after">
@@ -438,11 +436,10 @@ export const ValidationDashboard: React.FC<ValidationDashboardProps> = ({ report
                         <DollarSign className="w-5 h-5 text-brand-cyan print:text-black" />
                         {rev.name}
                       </h4>
-                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                        rev.potential === 'High' ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' :
-                        rev.potential === 'Medium' ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20' :
-                        'bg-gray-500/10 text-gray-400 border border-gray-500/20'
-                      } print:border-black print:text-black`}>
+                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${rev.potential === 'High' ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' :
+                          rev.potential === 'Medium' ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20' :
+                            'bg-gray-500/10 text-gray-400 border border-gray-500/20'
+                        } print:border-black print:text-black`}>
                         {rev.potential} revenue
                       </span>
                     </div>
@@ -457,7 +454,7 @@ export const ValidationDashboard: React.FC<ValidationDashboardProps> = ({ report
                       <span className="font-bold text-white font-sans print:text-black">{rev.suitability}/10</span>
                     </div>
                     <div className="h-1.5 w-full bg-brand-dark rounded-full overflow-hidden print:bg-gray-200">
-                      <div 
+                      <div
                         className="h-full bg-gradient-to-r from-brand-cyan to-brand-purple print:from-black print:to-black"
                         style={{ width: `${rev.suitability * 10}%` }}
                       />
@@ -481,7 +478,7 @@ export const ValidationDashboard: React.FC<ValidationDashboardProps> = ({ report
                     Skepticism and validation check structured by professional VC algorithms.
                   </p>
                 </div>
-                
+
                 {/* Decision Badge */}
                 <div className="flex-shrink-0">
                   {investorAnalysis.decision === 'Invest' ? (
@@ -523,7 +520,7 @@ export const ValidationDashboard: React.FC<ValidationDashboardProps> = ({ report
                   </p>
                 </div>
                 <div className="flex gap-2">
-                  <button 
+                  <button
                     onClick={() => setActiveSlide(prev => Math.max(0, prev - 1))}
                     disabled={activeSlide === 0}
                     className="p-2 bg-brand-dark border border-brand-border rounded-xl text-white disabled:opacity-30 cursor-pointer"
@@ -533,7 +530,7 @@ export const ValidationDashboard: React.FC<ValidationDashboardProps> = ({ report
                   <span className="px-4 py-2 font-display font-bold text-sm text-gray-400 flex items-center">
                     {activeSlide + 1} / 10
                   </span>
-                  <button 
+                  <button
                     onClick={() => setActiveSlide(prev => Math.min(9, prev + 1))}
                     disabled={activeSlide === 9}
                     className="p-2 bg-brand-dark border border-brand-border rounded-xl text-white disabled:opacity-30 cursor-pointer"
@@ -600,7 +597,7 @@ export const ValidationDashboard: React.FC<ValidationDashboardProps> = ({ report
                   <div key={idx} className="relative space-y-3">
                     {/* Timeline Node Icon */}
                     <span className="absolute -left-[35px] top-0.5 w-4 h-4 rounded-full bg-brand-cyan border-2 border-brand-dark flex items-center justify-center print:border-white print:bg-black" />
-                    
+
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
                         <h4 className="font-display font-bold text-lg text-white print:text-black">
