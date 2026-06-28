@@ -3,6 +3,7 @@ import {
     History, Sparkles, AlertCircle,
     LayoutDashboard
 } from 'lucide-react';
+import { Analytics } from '@vercel/analytics/react';
 import { LandingPage } from './components/LandingPage';
 import { IdeaForm } from './components/IdeaForm';
 import { ValidationDashboard } from './components/ValidationDashboard';
@@ -95,6 +96,7 @@ function App() {
 
     return (
         <div className="min-h-screen bg-brand-dark flex flex-col justify-between font-sans">
+            <Analytics />
 
             {/* Global Navigation Header */}
             <header className="sticky top-0 z-50 glass-panel border-b border-white/5 py-4 px-6 flex items-center justify-between">
