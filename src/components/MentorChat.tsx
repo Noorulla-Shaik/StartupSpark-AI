@@ -107,7 +107,7 @@ export const MentorChat: React.FC<MentorChatProps> = ({ report, onBack }) => {
         [selectedMentor.id]: [...updatedHistory, assistantMessage]
       }));
     } catch (err: any) {
-      setError(err.message || "Failed to get response from the mentor. Is your API Key correct?");
+      setError(err.message || "AI service is currently unavailable. Please try again later.");
       // Remove the last message from history since it failed
       setHistories(prev => ({
         ...prev,

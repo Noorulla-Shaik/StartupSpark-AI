@@ -1,5 +1,5 @@
 import React from 'react';
-import { Rocket, Target, Sparkles, TrendingUp, MessageSquare } from 'lucide-react';
+import { Rocket, Target, Sparkles, TrendingUp } from 'lucide-react';
 import type { StartupIdea } from '../types';
 
 interface LandingPageProps {
@@ -49,16 +49,16 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onStart, onSelectSampl
       <div className="relative z-10 text-center max-w-4xl mx-auto space-y-6">
         <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-purple/10 border border-brand-purple/30 text-brand-purple text-xs font-semibold uppercase tracking-wider animate-bounce">
           <Sparkles className="w-4 h-4" />
-          Hackathon Edition
+          AI-Powered Platform
         </div>
-        
+
         <h1 className="font-display font-extrabold text-5xl md:text-7xl tracking-tight text-white leading-none">
           Ignite Your Idea With <br />
           <span className="bg-gradient-to-r from-brand-purple via-brand-pink to-brand-cyan bg-clip-text text-transparent glow-text">
             StartupSpark AI
           </span>
         </h1>
-        
+
         <p className="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto font-sans leading-relaxed">
           Instantly stress-test your startup concept. Get deep market insights, comprehensive SWOT analysis, competitor matrices, and custom coaching from AI experts.
         </p>
@@ -75,7 +75,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onStart, onSelectSampl
       </div>
 
       {/* Features Grid */}
-      <div className="relative z-10 max-w-6xl w-full mx-auto mt-24 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="relative z-10 max-w-6xl w-full mx-auto mt-24 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <div className="glass-panel p-6 rounded-2xl hover:border-brand-purple/30 transition-all duration-300 group">
           <div className="w-12 h-12 rounded-xl bg-brand-purple/10 border border-brand-purple/20 flex items-center justify-center text-brand-purple mb-4 group-hover:scale-110 transition-transform">
             <Rocket className="w-6 h-6" />
@@ -106,15 +106,6 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onStart, onSelectSampl
           </p>
         </div>
 
-        <div className="glass-panel p-6 rounded-2xl hover:border-brand-purple/30 transition-all duration-300 group">
-          <div className="w-12 h-12 rounded-xl bg-brand-purple/10 border border-brand-purple/20 flex items-center justify-center text-brand-purple mb-4 group-hover:scale-110 transition-transform">
-            <MessageSquare className="w-6 h-6" />
-          </div>
-          <h3 className="font-display font-bold text-lg text-white mb-2">AI Mentor Chat</h3>
-          <p className="text-gray-400 text-sm font-sans leading-relaxed">
-            Chat 1-on-1 with customized AI advisors like a YC Partner, marketing guru, or engineering lead.
-          </p>
-        </div>
       </div>
 
       {/* Quick Test / Carousel Templates */}

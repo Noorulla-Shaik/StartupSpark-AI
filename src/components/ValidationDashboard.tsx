@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { 
   ShieldCheck, AlertOctagon, TrendingUp, HelpCircle, 
   ArrowRight, DollarSign, Target, 
-  Zap, Award, ListChecks, MessageSquare, PlusCircle,
+  Zap, Award, ListChecks, PlusCircle,
   Flame, Download, ChevronLeft, ChevronRight, Presentation,
   CalendarDays, CheckSquare, XCircle
 } from 'lucide-react';
@@ -10,11 +10,10 @@ import type { ValidationReport, PitchDeckSlide, RoadmapWeek } from '../types';
 
 interface ValidationDashboardProps {
   report: ValidationReport;
-  onOpenChat: () => void;
   onNewPitch: () => void;
 }
 
-export const ValidationDashboard: React.FC<ValidationDashboardProps> = ({ report, onOpenChat, onNewPitch }) => {
+export const ValidationDashboard: React.FC<ValidationDashboardProps> = ({ report, onNewPitch }) => {
   const [activeTab, setActiveTab] = useState<'overview' | 'swot' | 'competitors' | 'revenue' | 'investor' | 'pitchdeck' | 'roadmap'>('overview');
   const [isRoastMode, setIsRoastMode] = useState(false);
   const [activeSlide, setActiveSlide] = useState(0);
@@ -114,13 +113,7 @@ export const ValidationDashboard: React.FC<ValidationDashboardProps> = ({ report
               New Pitch
             </button>
 
-            <button
-              onClick={onOpenChat}
-              className="px-5 py-2.5 bg-gradient-to-r from-brand-purple to-brand-pink hover:from-brand-purple/90 hover:to-brand-pink/90 text-white text-sm font-semibold rounded-xl shadow-lg transition-all flex items-center gap-2 cursor-pointer glow-btn font-display"
-            >
-              <MessageSquare className="w-4 h-4" />
-              Talk to Mentor
-            </button>
+
           </div>
         </div>
 
@@ -275,15 +268,7 @@ export const ValidationDashboard: React.FC<ValidationDashboardProps> = ({ report
                   <p className="text-gray-300 font-sans italic leading-relaxed text-base print:text-black">
                     "{mentorSummary}"
                   </p>
-                  <div className="mt-6 pt-4 border-t border-brand-border flex items-center justify-between print:hidden">
-                    <span className="text-xs text-gray-400 font-sans">Ready to dig deeper? Chat with expert personas.</span>
-                    <button
-                      onClick={onOpenChat}
-                      className="text-brand-purple hover:text-brand-pink text-sm font-semibold flex items-center gap-1 transition-all cursor-pointer font-display"
-                    >
-                      Start Mentoring Session <ArrowRight className="w-4 h-4" />
-                    </button>
-                  </div>
+
                 </div>
 
                 {/* Next Action Items */}
